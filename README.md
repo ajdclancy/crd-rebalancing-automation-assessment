@@ -131,6 +131,8 @@ CI entrypoint: `.github/workflows/pytest.yml` runs the same `pytest -q` on Pytho
 | M52 | Empty security id | `tests/test_validation.py::test_m52_*` |
 | M53 | Non-finite numerics | `tests/test_validation.py::test_m53_*` |
 | M54 | Empty portfolio | `tests/test_validation.py::test_m54_*` |
+| M54 | Empty portfolio | `tests/test_validation.py::test_m54_*` |
+| — | Allocation percentage boundaries (0–100) | `tests/test_validation.py::test_valid_allocation_percentages_accepted`, `test_out_of_range_allocation_percentages_rejected`, `test_out_of_range_current_percentages_rejected` |
 | — | Duplicates | `tests/test_portfolio.py::test_duplicate_*` |
 | — | Inconsistent variance | `tests/test_portfolio.py::test_inconsistent_*` |
 | — | Allocation sum ≠ 100 | `tests/test_portfolio.py::test_allocation_*` / `test_current_allocation_*` |
@@ -146,5 +148,6 @@ CI entrypoint: `.github/workflows/pytest.yml` runs the same `pytest -q` on Pytho
 - Boundary prices and zero variance  
 - Whole-share rounding + corrected cash residual  
 - Invalid field inputs  
+- Allocation percentage boundaries (0%, 100%, negative and above 100%)
 - Portfolio: duplicates, inconsistent variance, allocation totals  
 - Empty book and optional relaxed portfolio checks  
