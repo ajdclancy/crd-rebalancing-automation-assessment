@@ -14,7 +14,7 @@ Assumptions:
 
 from __future__ import annotations
 
-from decimal import Decimal, ROUND_HALF_UP, getcontext
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 from fractions import Fraction
 from typing import Tuple
 
@@ -22,12 +22,12 @@ from .models import RoundingMode
 
 # Working precision for Decimal renderings (assumption; not in the brief).
 WORKING_PRECISION = 50
-getcontext().prec = WORKING_PRECISION
-
 
 def dollar_delta(target_variance: Decimal, total_assets: Decimal) -> Decimal:
     """Signed dollar adjustment implied by target variance."""
-    return (target_variance / Decimal("100")) * total_assets
+    with localcontext() as ctx:
+        ctx.prec = WORKING_PRECISION
+        return (target_variance / Decimal("100")) * total_assets
 
 
 def shares_fraction(
@@ -42,7 +42,9 @@ def shares_fraction(
 
 def fraction_to_decimal(value: Fraction) -> Decimal:
     """Render a Fraction as Decimal at WORKING_PRECISION."""
-    return Decimal(value.numerator) / Decimal(value.denominator)
+    with localcontext() as ctx:
+        ctx.prec = WORKING_PRECISION
+        return Decimal(value.numerator) / Decimal(value.denominator)
 
 
 def shares_signed(

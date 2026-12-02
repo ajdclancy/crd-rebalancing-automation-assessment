@@ -1,4 +1,5 @@
 # CRD rebalancing — automated tests
+[![Python tests](https://github.com/ajdclancy/crd-rebalancing-automation-assessment/actions/workflows/pytest.yml/badge.svg)](https://github.com/ajdclancy/crd-rebalancing-automation-assessment/actions/workflows/pytest.yml)
 
 Repository: **crd-rebalancing-automation-assessment**
 

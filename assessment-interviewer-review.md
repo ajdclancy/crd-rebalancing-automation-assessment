@@ -44,6 +44,25 @@ Score-style summary (interview rubric, not HR):
 
 ---
 
+## Production readiness — what I would require before launch
+
+The current implementation deliberately focuses on the calculation and validation layers. Before taking this into production, I would expect the engineering team to address the following operational controls:
+
+1. **Auditability and traceability** — Every rebalance run should have a unique identifier, with the input positions, calculation results, proposed trades, timestamps and subsequent decisions recorded. We should be able to reconstruct why a particular trade was proposed.
+
+2. **Authorisation and approval** — Calculating a trade must remain separate from executing it. Appropriate approval controls, permissions and segregation of duties should exist before instructions reach an execution system.
+
+3. **Idempotency and duplicate prevention** — Reprocessing the same rebalance request must not generate duplicate orders. Requests should have stable identifiers and execution safeguards.
+
+4. **Reconciliation and exception handling** — Proposed trades must be compared with executed trades. Partial fills, rejected orders, stale prices and unexpected residual cash should be surfaced as exceptions rather than silently ignored.
+
+5. **Monitoring and operational ownership** — Teams should monitor failed runs, processing delays, unusual trade volumes and calculation anomalies, with clear alerting, ownership and recovery procedures.
+
+6. **Data quality and risk controls** — Invalid or inconsistent input data should be handled through agreed warning or blocking policies. Tolerance thresholds and escalation paths should be agreed with Product, Portfolio Management and Risk.
+
+My principle would be to keep the calculation engine deterministic, independently testable and separate from execution. Production safety should be provided through controls around the engine, rather than introducing unnecessary complexity into the calculation layer itself.
+---
+
 ## Remaining weaknesses (probe these live)
 
 ### 1. “Application” is still a calculator

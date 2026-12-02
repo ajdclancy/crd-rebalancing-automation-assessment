@@ -73,3 +73,59 @@ def test_trade_for_position_still_requires_valid_price_via_portfolio_path():
     bad = SecurityPosition("IBM", Decimal("20"), Decimal("10"), Decimal("-10"), Decimal("0"))
     with pytest.raises(ValidationError, match="unit_price"):
         rebalance_portfolio([bad], Decimal("100000"), check_allocation_sums=False)
+
+@pytest.mark.parametrize("percentage", [
+    Decimal("0"),
+    Decimal("50"),
+    Decimal("100"),
+])
+def test_valid_allocation_percentages_accepted(percentage):
+    """Allocation percentages between 0 and 100 inclusive are accepted."""
+    position = SecurityPosition(
+        "IBM",
+        percentage,
+        percentage,
+        Decimal("0"),
+        Decimal("150"),
+    )
+
+    result = validate_position_fields(position)
+
+    assert result.target_pct == percentage
+    assert result.current_pct == percentage
+
+
+@pytest.mark.parametrize("percentage", [
+    Decimal("-1"),
+    Decimal("101"),
+])
+def test_out_of_range_allocation_percentages_rejected(percentage):
+    """Allocation percentages outside 0–100 raise ValidationError."""
+    position = SecurityPosition(
+        "IBM",
+        percentage,
+        Decimal("50"),
+        Decimal("0"),
+        Decimal("150"),
+    )
+
+    with pytest.raises(ValidationError, match="between 0 and 100"):
+        validate_position_fields(position)
+
+
+@pytest.mark.parametrize("percentage", [
+    Decimal("-1"),
+    Decimal("101"),
+])
+def test_out_of_range_current_percentages_rejected(percentage):
+    """Invalid current allocation percentages raise ValidationError."""
+    position = SecurityPosition(
+        "IBM",
+        Decimal("50"),
+        percentage,
+        Decimal("0"),
+        Decimal("150"),
+    )
+
+    with pytest.raises(ValidationError, match="between 0 and 100"):
+        validate_position_fields(position)
