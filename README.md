@@ -8,7 +8,6 @@ Automated testing solution for a portfolio rebalancing application, built with P
 Self-contained **Python 3 + pytest** project for the Charles River Development / Alpha Platform Engineering technical assessment.
 
 Narrative answers and manual cases: [`assessment-answers.md`](assessment-answers.md)  
-Interviewer critique: [`assessment-interviewer-review.md`](assessment-interviewer-review.md)
 
 ---
 
@@ -26,6 +25,7 @@ Interviewer critique: [`assessment-interviewer-review.md`](assessment-interviewe
 | **Assumption** | Portfolio rejects duplicates, inconsistent variance, and allocation sums ≠ 100 |
 | **Assumption** | Empty portfolio → empty trade list |
 | **Out of scope** | Fees, slippage, lots, taxes, unsettled cash, order routing |
+| **Assumption** | Individual target/current allocation percentages must be between 0 and 100 inclusive |
 
 ---
 
@@ -45,7 +45,7 @@ tests/              # pytest suite mapped to manual IDs Mxx
 **Layering**
 
 1. **Calculation** — no I/O, no portfolio policy; Decimal money + Fraction shares.  
-2. **Input validation** — finiteness, positivity, non-empty security ids.  
+2. **Input validation** — finiteness, positivity, non-empty security ids, and allocation percentage boundaries (0–100 inclusive).
 3. **Portfolio validation** — duplicates, `variance == current − target`, allocation sums.  
 4. **Orchestration** — `rebalance_portfolio()` validates then emits `TradeInstruction`s.
 
@@ -58,7 +58,7 @@ dollar_delta = (target_variance / 100) * total_assets
 shares       = dollar_delta / unit_price    # negative => BUY, positive => SELL
 ```
 
-| Security | Action | Fractional shares (Decimal) |
+| Security | Action | Fractional shares (exact Fraction) |
 |----------|--------|-----------------------------|
 | IBM | BUY | `-10000/150` ≈ **-66.6…** |
 | MSFT | HOLD | **0** |
@@ -73,7 +73,7 @@ shares       = dollar_delta / unit_price    # negative => BUY, positive => SELL
 | IBM | −67 | −\$10,050 |
 | ORCL | +45 | +\$9,900 |
 | others | 0 | \$0 |
-| **Cash residual** | | **−\$150** (net shortfall; previously misstated as −\$550) |
+| **Cash residual** | | **−$150 (net cash residual)** |
 
 Recurring share quantities are retained exactly as rationals (`-200/3`, `500/11`) until an explicit whole-share rounding mode is requested; Decimal is used for money and display renderings.
 
@@ -130,7 +130,6 @@ CI entrypoint: `.github/workflows/pytest.yml` runs the same `pytest -q` on Pytho
 | M51 | Bad total assets | `tests/test_validation.py::test_m51_*` |
 | M52 | Empty security id | `tests/test_validation.py::test_m52_*` |
 | M53 | Non-finite numerics | `tests/test_validation.py::test_m53_*` |
-| M54 | Empty portfolio | `tests/test_validation.py::test_m54_*` |
 | M54 | Empty portfolio | `tests/test_validation.py::test_m54_*` |
 | — | Allocation percentage boundaries (0–100) | `tests/test_validation.py::test_valid_allocation_percentages_accepted`, `test_out_of_range_allocation_percentages_rejected`, `test_out_of_range_current_percentages_rejected` |
 | — | Duplicates | `tests/test_portfolio.py::test_duplicate_*` |
