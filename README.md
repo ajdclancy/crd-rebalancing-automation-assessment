@@ -1,9 +1,13 @@
 # CRD rebalancing — automated tests
 
+Repository: **crd-rebalancing-automation-assessment**
+
+Automated testing solution for a portfolio rebalancing application, built with Python and pytest. Includes rebalancing calculation validation, manual test scenarios, automated test coverage, edge-case handling and financial calculation accuracy.
+
 Self-contained **Python 3 + pytest** project for the Charles River Development / Alpha Platform Engineering technical assessment.
 
-Narrative answers and manual cases: [`../assessment-answers.md`](../assessment-answers.md)  
-Interviewer critique: [`../assessment-interviewer-review.md`](../assessment-interviewer-review.md)
+Narrative answers and manual cases: [`assessment-answers.md`](assessment-answers.md)  
+Interviewer critique: [`assessment-interviewer-review.md`](assessment-interviewer-review.md)
 
 ---
 
@@ -86,7 +90,6 @@ Recurring share quantities are retained exactly as rationals (`-200/3`, `500/11`
 ## How to run
 
 ```bash
-cd docs/crd-rebalancing-tests
 python3 -m pip install -r requirements.txt
 python3 -m pytest -q
 ```
