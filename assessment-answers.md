@@ -1,9 +1,8 @@
 # CRD / Alpha Platform Engineering — Technical Assessment Answers
 
-Source brief: [`uploads/Technical Assessment QA.docx`](uploads/Technical%20Assessment%20QA.docx)
+Source brief: supplied separately as part of the technical assessment.
 
-Automated project: this repository (calculation, validation, pytest suite, and CI)  
-Interviewer review: [`assessment-interviewer-review.md`](assessment-interviewer-review.md)
+Automated project: this repository (calculation, validation, pytest suite, and CI).
 
 ---
 
@@ -50,7 +49,7 @@ shares_signed = dollar_delta / unitPrice
 
 ## 2. Sample account ABC — shares to buy/sell
 
-| Security | target% | current% | variance | unit price | dollar_delta | shares (Decimal) | Action |
+| Security | target% | current% | variance | unit price | dollar_delta | shares (exact Fraction) | Action |
 |----------|---------|----------|----------|------------|--------------|------------------|--------|
 | IBM | 20 | 10 | −10 | 150 | −\$10,000 | **−10000/150 = −66.6…** | BUY |
 | MSFT | 20 | 20 | 0 | 90 | \$0 | **0** | HOLD |
@@ -113,8 +112,8 @@ Interpretation: after integer rounding the book needs **\$150** additional cash 
 
 | ID | Scenario | Expected |
 |----|----------|----------|
-| M30 | ORCL 10000/220 | Decimal `10000/220` (45.45…) |
-| M31 | IBM −10000/150 | Decimal `-10000/150` (−66.6…) |
+| M30 | ORCL 10000/220 | Fraction `500/11` (45.45…) |
+| M31 | IBM −10000/150 | Fraction `-200/3` (−66.6…) |
 | M32 | price 0.01, variance −1 | −100,000 shares |
 | M33 | price 5000, variance −1 | −0.2 shares |
 | M34 | Whole-share sample | IBM −67, ORCL +45, residual **−150** |
@@ -135,6 +134,7 @@ Interpretation: after integer rounding the book needs **\$150** additional cash 
 | M52 | empty security id | ValidationError |
 | M53 | NaN / Inf | ValidationError |
 | M54 | empty portfolio | `[]` |
+| M55 | allocation percentage boundaries | 0 and 100 accepted; negative and above 100 rejected |
 | M60 | duplicate security ids | PortfolioValidationError |
 | M61 | variance ≠ current − target | PortfolioValidationError |
 | M62 | target% or current% sum ≠ 100 | PortfolioValidationError |
@@ -160,7 +160,8 @@ Interpretation: after integer rounding the book needs **\$150** additional cash 
 | M34 | `tests/test_portfolio.py::test_m34_whole_share_cash_residual_is_negative_one_hundred_fifty` (+ calculation rounding helpers) |
 | M40 | `tests/test_calculation.py::test_m40_total_assets_scales_linearly` |
 | M41 | `tests/test_portfolio.py::test_m41_multi_security_planned_notional_nets_to_zero` |
-| M50–M54 | `tests/test_validation.py::test_m50_*` … `test_m54_*` |
+| M50–M54 | `tests/test_validation.py` — invalid field inputs and empty portfolio |
+| M55 | `tests/test_validation.py::test_valid_allocation_percentages_accepted`, `test_out_of_range_allocation_percentages_rejected`, `test_out_of_range_current_percentages_rejected` |
 | M60–M62 | `tests/test_portfolio.py::test_duplicate_*`, `test_inconsistent_*`, `test_allocation_*` |
 
 Run:

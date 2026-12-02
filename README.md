@@ -142,7 +142,7 @@ CI entrypoint: `.github/workflows/pytest.yml` runs the same `pytest -q` on Pytho
 ## Test coverage (themes)
 
 - Happy path sample output per security  
-- Recurring Decimal share quantities (no float truncation)  
+- Exact fractional share quantities (no float truncation)
 - Buy / sell / hold sign behaviour  
 - Boundary prices and zero variance  
 - Whole-share rounding + corrected cash residual  
