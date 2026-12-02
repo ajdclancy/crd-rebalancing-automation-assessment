@@ -10,3 +10,5 @@ build/
 htmlcov/
 .idea/
 .vscode/
+assessment-interviewer-review.md
+uploads/
